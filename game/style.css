@@ -1,0 +1,29 @@
+/* Turkey Run — Thanksgiving Escape: page chrome around the canvas. */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #2b1a10;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  width: 1280px;
+  max-width: 100vw;
+  margin: 0 auto;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f6c453;
+  cursor: pointer;
+}
+
+#hint {
+  color: #f6d493;
+  text-align: center;
+  font-size: 14px;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
