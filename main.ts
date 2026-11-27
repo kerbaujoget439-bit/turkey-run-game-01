@@ -7,7 +7,7 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const repoRoot = resolve(process.cwd());
+const repoRoot = resolve(process.env.MAKEFUN_BOT_DIR || process.cwd());
 const outputDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
 
 const gameSource = join(repoRoot, 'game');
