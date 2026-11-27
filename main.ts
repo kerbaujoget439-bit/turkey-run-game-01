@@ -2,6 +2,9 @@
 // One job: copy game/ and screenshots/ to the output directory and write
 // /output/dossier.json with buildDossier from vendor/makefun-game.ts.
 // Node 22, standard library only. Deterministic: two runs write the same bytes.
+// Repo root: the grader runs `node /bot/main.ts` from a foreign working
+// directory and sets MAKEFUN_BOT_DIR=/bot, so the env var wins; the cwd
+// fallback exists only for local runs launched from the repo root.
 
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
