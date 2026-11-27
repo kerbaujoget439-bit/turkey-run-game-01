@@ -42,6 +42,7 @@ export class Game {
       } else if (shot === 'end') {
         this.state = 'escaped';
         this.world.stageEndShot();
+        this.best = Math.floor(this.world.score);
       } else {
         this.state = 'title';
       }
@@ -195,7 +196,7 @@ export class Game {
     const meterY = 92;
     const meterW = 300;
     ctx.fillStyle = 'rgba(43, 26, 16, 0.82)';
-    roundRect(ctx, meterX - 10, meterY - 10, meterW + 20, 44, 10);
+    roundRect(ctx, meterX - 10, meterY - 10, meterW + 20, 58, 10);
     ctx.fill();
     ctx.fillStyle = '#3d2b1a';
     ctx.fillRect(meterX, meterY, meterW, 16);
@@ -204,19 +205,19 @@ export class Game {
     ctx.fillStyle = '#f6d493';
     ctx.font = 'bold 16px Georgia, serif';
     ctx.textAlign = 'left';
-    ctx.fillText(world.spotted || world.farmer.searching ? '⚠ THE FARMER IS CLOSE!' : 'FARMER DISTANCE', meterX, meterY + 34);
+    ctx.fillText(world.spotted || world.farmer.searching ? '! THE FARMER IS CLOSE !' : 'FARMER DISTANCE', meterX, meterY + 38);
 
-    // Progress bar to the forest.
+    // Progress bar to the forest, with its label inside the same dark panel.
     const progress = Math.min(1, world.distance / ESCAPE_DISTANCE);
     ctx.fillStyle = 'rgba(43, 26, 16, 0.82)';
-    roundRect(ctx, CANVAS_WIDTH - 336, 92, 320, 24, 10);
+    roundRect(ctx, CANVAS_WIDTH - 336, 82, 320, 58, 10);
     ctx.fill();
-    ctx.fillStyle = '#4e9b47';
-    ctx.fillRect(CANVAS_WIDTH - 326, 98, 300 * progress, 12);
     ctx.fillStyle = '#f6d493';
     ctx.font = 'bold 15px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('ESCAPE TO THE FOREST →', CANVAS_WIDTH - 176, 88);
+    ctx.fillText('ESCAPE TO THE FOREST', CANVAS_WIDTH - 176, 100);
+    ctx.fillStyle = '#4e9b47';
+    ctx.fillRect(CANVAS_WIDTH - 326, 110, 300 * progress, 12);
 
     // Floating event notices.
     ctx.textAlign = 'center';
@@ -231,14 +232,15 @@ export class Game {
 
   renderTitle(ctx) {
     const world = this.world;
-    // The farm, with the turkey front and centre and the farmer lurking.
+    // The farm, with the turkey on the left and the farmer lurking on the
+    // right — the hint panel sits between them, clear of both characters.
     drawPumpkin(ctx, 180, GROUND_Y - 14, 1.2);
-    drawPumpkin(ctx, 1100, GROUND_Y - 14, 1);
-    drawHaystack(ctx, 1060, GROUND_Y, 1.1);
-    drawTurkey(ctx, 640, GROUND_Y - 40, 1.7, { runPhase: world.turkey.runPhase });
-    drawFarmer(ctx, 180, GROUND_Y - 46, 1.1, { runPhase: world.turkey.runPhase * 0.5 });
-    drawKnife(ctx, 980, 240, 0.4, 1.2);
-    drawOven(ctx, 1180, GROUND_Y, 0.9);
+    drawPumpkin(ctx, 620, GROUND_Y - 14, 0.9);
+    drawHaystack(ctx, 880, GROUND_Y, 1.1);
+    drawTurkey(ctx, 175, GROUND_Y - 40, 1.35, { runPhase: world.turkey.runPhase });
+    drawFarmer(ctx, 1090, GROUND_Y - 46, 1.1, { runPhase: world.turkey.runPhase * 0.5 });
+    drawKnife(ctx, 700, 240, 0.4, 1.2);
+    drawOven(ctx, 1210, GROUND_Y, 0.9);
 
     // Title card.
     ctx.fillStyle = 'rgba(43, 26, 16, 0.78)';
@@ -258,13 +260,19 @@ export class Game {
     ctx.fillText('leap the glowing oven and hide in the hay. Reach the forest!', 640, 304);
 
     this.drawButton(ctx, 490, 390, 300, 64, '▶  START THE ESCAPE', () => this.startRun());
+    // How-to-play panel, dark-backed so it reads over the bright sky.
+    ctx.fillStyle = 'rgba(43, 26, 16, 0.78)';
+    roundRect(ctx, 270, 472, 740, 96, 14);
+    ctx.fill();
     ctx.fillStyle = '#f6d493';
-    ctx.font = '19px Georgia, serif';
-    ctx.fillText('Space / ↑ jump  •  ↓ duck & hide in hay  •  ← → shuffle  •  Click buttons too', 640, 490);
-    ctx.fillText('Collect corn for points. 3 lives. 1200m to freedom.', 640, 520);
-    ctx.font = 'italic 17px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.font = '18px Georgia, serif';
+    ctx.fillText('Space / ↑ jump  •  ↓ duck & hide in hay  •  ← → shuffle', 640, 500);
+    ctx.fillText('Collect corn for points. 3 lives. 1200m to freedom.', 640, 530);
+    ctx.font = 'italic 16px Georgia, serif';
     ctx.fillStyle = '#d9a066';
-    ctx.fillText('An original game — all art drawn in code, all sounds synthesized live.', 640, 560);
+    ctx.fillText('An original game — all art drawn in code, all sounds synthesized live.', 640, 556);
+    ctx.textAlign = 'left';
     ctx.textAlign = 'left';
   }
 

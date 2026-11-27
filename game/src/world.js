@@ -176,8 +176,9 @@ export class World {
     this.corns = this.corns.filter((c) => c.x > -60 && !c.taken);
     this.pumpkins = this.pumpkins.filter((p) => p.x > -80);
 
-    // The farmer: he closes in when the turkey is slow or hurt, falls back
-    // when the turkey sprints cleanly, and searches when the trail goes cold.
+    // The farmer: he stalks closer the longer the run goes, falls back when
+    // the turkey grabs corn, and searches when the trail goes cold. A clean
+    // run holds him off; stumbling lets him close in fast.
     const farmer = this.farmer;
     if (farmer.searching) {
       farmer.searchTimer -= dt;
@@ -190,9 +191,7 @@ export class World {
         this.addEvent('spotted', 'SPOTTED! RUN!');
       }
     } else {
-      const closeRate = FARMER_BASE_SPEED + (turkey.hidden ? 0 : 0);
-      farmer.gap -= closeRate * dt * 0.55;
-      farmer.gap += (speed - TURKEY_RUN_SPEED) * dt * 0.35;
+      farmer.gap -= 14 * dt;
       if (farmer.spottedTimer > 0) {
         farmer.spottedTimer -= dt;
         farmer.gap -= 60 * dt;
@@ -208,6 +207,7 @@ export class World {
       if (!corn.taken && Math.abs(corn.x - turkey.x) < 46 && Math.abs(corn.y - (turkey.y - 30)) < 60) {
         corn.taken = true;
         this.score += CORN_SCORE;
+        this.farmer.gap = Math.min(420, this.farmer.gap + 30); // corn buys breathing room
         this.addEvent('corn', `CORN +${CORN_SCORE}`);
         sound.cornPickup();
       }
